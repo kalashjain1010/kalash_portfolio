@@ -1,34 +1,29 @@
 import { principles } from "../constants";
-import Reveal, { SectionHead } from "./Reveal";
+import { Reveal, SectionHead, SplitWords } from "./Motion";
 
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead index="03" label="About" title="A bit about me" />
+      <SectionHead index="03" label="About" title="A bit" accent="about me." />
 
       <div className="mt-14 grid gap-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-5">
-          <blockquote className="font-serif text-[clamp(2rem,3.6vw,3rem)] italic leading-[1.1] tracking-tight">
-            “The unglamorous parts are my favourite: the edge case, the slow query, the export that
-            times out.”
-          </blockquote>
-        </Reveal>
+        <blockquote className="font-serif text-[clamp(2rem,3.6vw,3rem)] italic leading-[1.1] tracking-tight lg:col-span-5">
+          <SplitWords text="“The unglamorous parts are my favourite: the edge case, the slow query, the export that times out.”" />
+        </blockquote>
 
         <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-text-secondary lg:col-span-7">
           <p>
-            I'm Kalash, a full-stack engineer based in Bengaluru. I joined Pazy as an intern in
-            December 2023, went full-time in May 2024, and now own features across the stack, from
-            the database schema to the interface finance teams use every day.
+            I'm Kalash, a full-stack developer in Bengaluru. I studied computer science, shipped my
+            first production app with a bootcamp team in 2023, and haven't stopped building since.
           </p>
           <p>
-            Outside work, I build small apps that solve my own problems: a money tracker that
-            writes to your own Google Sheet, a guitar course for Indian learners, and party games
-            for friends. Building them end to end, including design, deployment and docs, keeps my
-            product sense sharp.
+            Most of my ideas start as a personal itch: tracking my own spending, learning guitar
+            theory, or running a party game for friends. I design, build and deploy each one
+            myself, which keeps my product sense sharp and my code honest.
           </p>
           <p>
-            I'm looking for a product-engineering team where I can own meaningful problems and keep
-            growing alongside strong engineers.
+            Today I work across the stack at Pazy. Next, I want a product team where I can own
+            meaningful problems and keep growing alongside strong engineers.
           </p>
         </Reveal>
       </div>

@@ -26,8 +26,8 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { id: "work", title: "Work" },
   { id: "projects", title: "Projects" },
+  { id: "work", title: "Experience" },
   { id: "about", title: "About" },
   { id: "contact", title: "Contact" },
 ];
@@ -49,17 +49,17 @@ export const stack = [
   "Git",
 ];
 
-export const pazy = {
-  company: "Pazy",
-  logo: pazy_logo,
-  blurb:
-    "A B2B fintech that automates how Indian businesses pay vendors, approve spend and run procurement.",
-  roles: [
-    { title: "Full-stack engineer", date: "May 2024 – present" },
-    { title: "Full-stack engineering intern", date: "Dec 2023 – May 2024" },
-  ],
-  stack: ["Nuxt 3", "Vue 3", "TypeScript", "Node.js", "Express", "PostgreSQL", "Redis", "BullMQ"],
-  highlights: [
+export const experience = [
+  {
+    company: "Pazy",
+    logo: pazy_logo,
+    title: "Full Stack Developer",
+    date: "May 2024 – Present",
+    current: true,
+    summary:
+      "Pazy is a B2B fintech that automates how Indian businesses pay vendors, approve spend and run procurement. I build features across the stack and have grown with the company through a 20x rise in valuation.",
+    stack: ["Nuxt 3", "Vue 3", "TypeScript", "Node.js", "PostgreSQL", "Redis", "BullMQ"],
+    highlights: [
     {
       title: "Bill Pay",
       body: "Rebuilt the Bill Pay table across the frontend and backend, so finance teams can work through large bill lists quickly.",
@@ -84,24 +84,31 @@ export const pazy = {
       title: "Tally integration",
       body: "Fixed sync edge cases with Tally, the accounting software many Indian businesses run on.",
     },
-  ],
-  context: "Joined as an intern and grew with the company through a 20x rise in valuation.",
-};
-
-export const earlier = [
+    ],
+  },
+  {
+    company: "Pazy",
+    logo: pazy_logo,
+    title: "Full Stack Developer Intern",
+    date: "Dec 2023 – May 2024",
+    summary:
+      "Joined a small team shipping the core product. I built Nuxt screens and Node.js APIs, reviewed code, and learned to own a feature from spec to production.",
+  },
   {
     company: "Next Gen Tech Services",
     logo: tech4addiction,
-    title: "Web developer intern",
-    date: "Sep – Dec 2023",
-    body: "Built and maintained React apps and the APIs behind them, with a focus on mobile and cross-browser support.",
+    title: "Full Stack Developer Intern",
+    date: "Sep 2023 – Dec 2023",
+    summary:
+      "Built and maintained React apps and the APIs behind them, with a focus on mobile and cross-browser support.",
   },
   {
-    company: "Colab 2.0 bootcamp",
+    company: "Colab 2.0",
     logo: colab,
-    title: "Front-end developer",
-    date: "May – Jul 2023",
-    body: "Shipped Cre8Team with an international team. I owned the UI and the application flows. It is still live.",
+    title: "Full Stack Developer",
+    date: "May 2023 – Jul 2023",
+    summary:
+      "Built Cre8Team with an international team during a bootcamp. I owned the UI and the application flows, and the product is still live.",
   },
 ];
 

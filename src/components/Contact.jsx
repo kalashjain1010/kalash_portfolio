@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { EMAIL, socials } from "../constants";
 import { copyEmail } from "../lib";
-import Reveal, { SectionHead } from "./Reveal";
+import { Magnetic, Reveal, SectionHead } from "./Motion";
 import { useToast } from "./Toast";
 
 /** Web3Forms access key — safe to use client-side (aliases your inbox). */
@@ -90,7 +90,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead index="04" label="Contact" title={<>Let's build something <span className="font-serif font-normal italic text-accent">together.</span></>} />
+      <SectionHead index="04" label="Contact" title="Let's build something" accent="together." />
 
       <div className="mt-14 grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
@@ -143,9 +143,11 @@ export default function Contact() {
             <Field label="Message" error={errors.message} id="message">
               <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Tell me about the role or the project." className={`${fieldClass} resize-none`} disabled={loading} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
             </Field>
-            <button type="submit" disabled={loading} className="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-              {loading ? "Sending…" : "Send message"}
-            </button>
+            <Magnetic>
+              <button type="submit" disabled={loading} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+                {loading ? "Sending…" : "Send message"} <span aria-hidden="true">→</span>
+              </button>
+            </Magnetic>
           </form>
         </Reveal>
       </div>

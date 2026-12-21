@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { m, useScroll, useSpring } from "framer-motion";
 import About from "./components/About";
 import CommandPalette from "./components/CommandPalette";
 import Contact from "./components/Contact";
@@ -9,6 +10,18 @@ import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import { ToastProvider } from "./components/Toast";
 import Work from "./components/Work";
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+  return (
+    <m.div
+      aria-hidden="true"
+      style={{ scaleX }}
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-accent"
+    />
+  );
+}
 
 export default function App() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
@@ -45,12 +58,13 @@ export default function App() {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <Navbar dark={dark} onToggleTheme={toggleTheme} onOpenPalette={openPalette} />
         <main id="main">
           <Hero onOpenPalette={openPalette} />
           <Marquee />
-          <Work />
           <Projects />
+          <Work />
           <About />
           <Contact />
         </main>
