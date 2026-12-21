@@ -28,9 +28,9 @@ import tech4addiction from "./company/tech4addiction.webp";
 import Zerociti from "./zerociti.webp";
 import create from "./create.webp";
 import wordcount from "./wordcount.webp";
-import shoestore from "./shoestore.png";
-import whoami from "./whoami.png";
-import sargam from "./sargam.png";
+import shoestore from "./shoestore.webp";
+import whoami from "./whoami.webp";
+import sargam from "./sargam.webp";
 import expenseTracker from "./expense-tracker.png";
 import expenseTrackerMobile from "./expense-tracker-mobile.png";
 

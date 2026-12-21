@@ -11,68 +11,95 @@ const ProjectCard = ({
   description,
   tags,
   image,
-  minImg,
   source_code_link,
   project_link,
   imageFit,
-}) => (
-  <motion.article
-    variants={fadeIn("up", "spring", index * 0.08, 0.5)}
-    className="group relative overflow-hidden border border-white/[0.07] bg-bg-card/40 hover:border-accent/30 transition-colors duration-500 min-w-0"
-  >
-    <div className="relative overflow-hidden h-52">
-      <a
-        href={project_link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block h-full"
-      >
-        <img
-          src={image}
-          alt={name}
-          className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-            imageFit || "object-center"
-          }`}
-        />
-      </a>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent opacity-90" />
-      <a
-        href={source_code_link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute top-4 right-4 p-2.5 rounded-xl bg-bg/70 backdrop-blur border border-white/10 hover:border-accent/40 transition-colors"
-        aria-label={`${name} source code`}
-      >
-        <img src={minImg || github} alt="" className="w-4 h-4" />
-      </a>
-    </div>
-    <div className="p-5 sm:p-6">
-      <h3 className="font-display font-semibold text-text-primary text-lg sm:text-xl break-words">
+}) => {
+  const isLive = project_link && project_link !== source_code_link;
+  const mainLink = isLive ? project_link : source_code_link;
+
+  return (
+    <motion.article
+      variants={fadeIn("up", "spring", index * 0.08, 0.5)}
+      className="group relative flex flex-col overflow-hidden border border-white/[0.07] bg-bg-card/40 hover:border-accent/30 transition-colors duration-500 min-w-0"
+    >
+      <div className="relative overflow-hidden h-52">
         <a
-          href={project_link}
+          href={mainLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-accent transition-colors"
+          className="block h-full"
+          tabIndex={-1}
+          aria-hidden="true"
         >
-          {name}
+          <img
+            src={image}
+            alt=""
+            loading="lazy"
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+              imageFit || "object-center"
+            }`}
+          />
         </a>
-      </h3>
-      <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed break-words line-clamp-2">
-        {description}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span
-            key={tag.name}
-            className="text-[11px] font-medium tracking-wide text-text-muted"
-          >
-            #{tag.name}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/20 to-transparent opacity-90" />
+        {isLive ? (
+          <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-bg/70 backdrop-blur border border-white/10 px-2.5 py-1 text-[11px] font-medium text-text-primary">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Live
           </span>
-        ))}
+        ) : null}
       </div>
-    </div>
-  </motion.article>
-);
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="font-display font-semibold text-text-primary text-lg sm:text-xl break-words">
+          <a
+            href={mainLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent transition-colors"
+          >
+            {name}
+          </a>
+        </h3>
+        <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed break-words">
+          {description}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <span
+              key={tag.name}
+              className="text-[11px] font-medium tracking-wide text-text-muted"
+            >
+              #{tag.name}
+            </span>
+          ))}
+        </div>
+        <div className="mt-auto pt-5 flex flex-wrap gap-2">
+          {isLive ? (
+            <a
+              href={project_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-bg hover:opacity-90 transition-opacity"
+              aria-label={`Open ${name} live site`}
+            >
+              Live site <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+          <a
+            href={source_code_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-text-primary hover:border-accent/50 transition-colors"
+            aria-label={`${name} source code on GitHub`}
+          >
+            <img src={github} alt="" className="w-3.5 h-3.5" />
+            Code
+          </a>
+        </div>
+      </div>
+    </motion.article>
+  );
+};
 
 const Works = () => {
   return (

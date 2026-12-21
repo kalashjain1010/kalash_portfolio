@@ -11,7 +11,6 @@ import {
   threejs,
   express,
   vue,
-  github,
   colab,
   create,
   wordcount,
@@ -188,7 +187,6 @@ const projects = [
     image: expenseTracker,
     project_link: "https://trackexpense.vercel.app",
     source_code_link: "https://github.com/kalashjain1010/expense-tracker",
-    minImg: github,
   },
   {
     name: "Expense Tracker SMS",
@@ -211,7 +209,6 @@ const projects = [
     image: expenseTrackerMobile,
     project_link: "https://github.com/kalashjain1010/expense-tracker-mobile",
     source_code_link: "https://github.com/kalashjain1010/expense-tracker-mobile",
-    minImg: github,
   },
   {
     name: "Sargam",
@@ -235,7 +232,6 @@ const projects = [
     imageFit: "object-top",
     project_link: "https://sargam-theta.vercel.app",
     source_code_link: "https://github.com/kalashjain1010/sargam",
-    minImg: github,
   },
   {
     name: "Cre8Team",
@@ -258,7 +254,6 @@ const projects = [
     image: create,
     project_link: "https://cre8-iota.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Colab",
-    minImg: github,
   },
   {
     name: "Shoe Store",
@@ -281,7 +276,6 @@ const projects = [
     image: shoestore,
     project_link: "https://shoe-store-tan.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Shoe-store",
-    minImg: github,
   },
 
   {
@@ -305,7 +299,6 @@ const projects = [
     image: Zerociti,
     project_link: "https://speed-type-liart.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Speed-type",
-    minImg: github,
   },
   {
     name: "Reddit Clone",
@@ -328,7 +321,6 @@ const projects = [
     image: chatgpt,
     project_link: "https://github.com/kalashjain1010/Redit",
     source_code_link: "https://github.com/kalashjain1010/Redit",
-    minImg: github,
   },
 
   {
@@ -348,7 +340,6 @@ const projects = [
     image: wordcount,
     project_link: "https://regal-profiterole-d32bda.netlify.app/",
     source_code_link: "https://github.com/kalashjain1010/WordCounterUsingReact",
-    minImg: github,
   },
   {
     name: "Kanban Board",
@@ -371,7 +362,6 @@ const projects = [
     image: kanban,
     project_link: "https://kanban-board-neon-ten.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Kanban-board",
-    minImg: github,
   },
   {
     name: "Who Am I?",
@@ -394,7 +384,6 @@ const projects = [
     image: whoami,
     project_link: "https://who-am-i-one-eta.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/who_am_i",
-    minImg: github,
   },
 ];
 

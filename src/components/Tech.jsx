@@ -7,7 +7,10 @@ import { SectionWrapper2 } from "../hoc";
 const row = [...technologies, ...technologies];
 
 const MarqueeRow = ({ reverse = false }) => (
-  <div className="relative overflow-hidden border-y border-white/[0.07] py-5">
+  <div
+    className="relative overflow-hidden border-y border-white/[0.07] py-5"
+    aria-hidden={reverse || undefined}
+  >
     <div
       className={`flex w-max gap-10 sm:gap-14 ${
         reverse ? "animate-marquee-rev" : "animate-marquee"
@@ -20,6 +23,9 @@ const MarqueeRow = ({ reverse = false }) => (
           target={tech.link ? "_blank" : undefined}
           rel={tech.link ? "noopener noreferrer" : undefined}
           className="flex items-center gap-3 shrink-0 group"
+          // the second copy only exists to loop the marquee
+          aria-hidden={i >= technologies.length || undefined}
+          tabIndex={reverse || i >= technologies.length ? -1 : undefined}
         >
           {tech.icon ? (
             <img

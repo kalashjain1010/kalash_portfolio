@@ -37,7 +37,7 @@ const Content = () => {
 
         <h1 className={`${styles.heroHeadText} mt-4 sm:mt-5`}>
           <span className="sr-only">Kalash Jain</span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden" aria-hidden="true">
             <motion.span
               className="block"
               initial={false}
@@ -47,7 +47,7 @@ const Content = () => {
               Kalash
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden" aria-hidden="true">
             <motion.span
               className="block text-text-secondary/90"
               initial={false}
