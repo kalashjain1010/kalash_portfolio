@@ -1,66 +1,50 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
-  mode: "jit",
+  darkMode: "class",
   theme: {
     extend: {
       fontFamily: {
-        display: ["Syne", "sans-serif"],
-        serif: ["Fraunces", "Georgia", "serif"],
-        body: ["Manrope", "sans-serif"],
+        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
+        serif: ['"Instrument Serif"', "Georgia", "serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       colors: {
         bg: {
-          DEFAULT: "#050506",
-          elevated: "#0d0d10",
-          card: "#121216",
-          border: "rgba(255,255,255,0.07)",
+          DEFAULT: v("bg"),
+          elevated: v("bg-elevated"),
+          card: v("card"),
         },
+        line: v("line"),
         accent: {
-          DEFAULT: "#c8ff4a",
-          muted: "rgba(200, 255, 74, 0.1)",
-          glow: "rgba(200, 255, 74, 0.18)",
+          DEFAULT: v("accent"),
+          ink: v("accent-ink"),
         },
         text: {
-          primary: "#f3f3f5",
-          secondary: "#9b9ba6",
-          muted: "#6a6a75",
+          primary: v("ink"),
+          secondary: v("ink-2"),
+          muted: v("ink-3"),
         },
-        secondary: "#9b9ba6",
-        tertiary: "#121216",
       },
       boxShadow: {
-        card: "0 4px 24px -1px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.04)",
-        "card-hover":
-          "0 28px 56px -18px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,255,74,0.12)",
-        glow: "0 0 48px -12px rgba(200, 255, 74, 0.35)",
+        card: "0 1px 0 rgb(var(--line) / 0.6), 0 12px 32px -18px rgb(0 0 0 / 0.25)",
+        lift: "0 30px 60px -30px rgb(0 0 0 / 0.35)",
+        glow: "0 0 0 4px rgb(var(--accent) / 0.15)",
       },
-      screens: {
-        xs: "480px",
-      },
+      screens: { xs: "480px" },
       animation: {
-        "fade-in": "fadeIn 0.6s ease-out forwards",
-        "slide-up": "slideUp 0.6s ease-out forwards",
-        marquee: "marquee 36s linear infinite",
-        "marquee-rev": "marqueeRev 42s linear infinite",
+        marquee: "marquee 40s linear infinite",
+        blink: "blink 1.2s steps(2) infinite",
       },
       keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        marqueeRev: {
-          "0%": { transform: "translateX(-50%)" },
-          "100%": { transform: "translateX(0)" },
-        },
+        blink: { "0%": { opacity: "1" }, "100%": { opacity: "0" } },
       },
     },
   },

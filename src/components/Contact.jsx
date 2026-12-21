@@ -1,37 +1,30 @@
-import { useRef, useState } from "react";
-import { m } from "framer-motion";
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { useState } from "react";
+import { EMAIL, socials } from "../constants";
+import { copyEmail } from "../lib";
+import { Magnetic, Reveal, SectionHead } from "./Motion";
 import { useToast } from "./Toast";
 
-const CONTACT_EMAIL = "kalashjain54@gmail.com";
 /** Web3Forms access key — safe to use client-side (aliases your inbox). */
 const WEB3FORMS_ACCESS_KEY = "9c976351-9290-4d33-b38e-d32e566f8ed5";
+const EMPTY = { name: "", email: "", message: "", website: "" };
 
 const fieldClass =
-  "w-full px-4 py-3 rounded-xl bg-bg-elevated/80 border border-white/10 text-text-primary placeholder:text-text-muted font-body text-sm outline-none transition-all focus:border-accent/40";
+  "w-full rounded-2xl border border-line/15 bg-bg px-4 py-3 text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-accent disabled:opacity-60";
 
-const Contact = () => {
-  const formRef = useRef();
+function validate(values) {
+  const next = {};
+  if (!values.name.trim()) next.name = "Please tell me your name.";
+  if (!values.email.trim()) next.email = "Please add your email so I can reply.";
+  else if (!/\S+@\S+\.\S+/.test(values.email)) next.email = "That email doesn't look right.";
+  if (!values.message.trim()) next.message = "Please write a short message.";
+  return next;
+}
+
+export default function Contact() {
   const toast = useToast();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-    website: "",
-  });
+  const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
-
-  const validate = (values) => {
-    const next = {};
-    if (!values.name.trim()) next.name = "Name is required";
-    if (!values.email.trim()) next.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(values.email)) next.email = "Invalid email";
-    if (!values.message.trim()) next.message = "Message is required";
-    return next;
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,8 +41,8 @@ const Contact = () => {
       return;
     }
     if (form.website) {
-      toast.success("Thanks — I’ll get back to you soon.");
-      setForm({ name: "", email: "", message: "", website: "" });
+      toast.success("Thanks! I'll get back to you soon.");
+      setForm(EMPTY);
       return;
     }
 
@@ -67,17 +60,12 @@ const Contact = () => {
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
       const ok = res.ok && (data.success === true || data.success === "true");
-      if (!ok) {
-        throw new Error(data.message || `Request failed (${res.status})`);
-      }
+      if (!ok) throw new Error(data.message || `Request failed (${res.status})`);
 
       // Best-effort GitHub backup (does not block success)
       fetch("/api/contact", {
@@ -90,134 +78,95 @@ const Contact = () => {
         }),
       }).catch(() => {});
 
-      setForm({ name: "", email: "", message: "", website: "" });
-      toast.success("Thanks — I’ll get back to you soon.");
+      setForm(EMPTY);
+      toast.success("Thanks! I'll get back to you soon.");
     } catch (err) {
       console.error(err);
-      toast.error(
-        `Couldn’t send right now. Email me at ${CONTACT_EMAIL} instead.`
-      );
+      toast.error(`Couldn't send right now. Please email me at ${EMAIL} instead.`);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start min-w-0 w-full">
-      <m.div
-        variants={slideIn("left", "tween", 0.2, 0.6)}
-        className="flex-1 w-full max-w-xl rounded-2xl bg-bg-card/60 border border-white/[0.06] p-6 sm:p-8"
-      >
-        <p className={styles.sectionLabel}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Let’s work together</h3>
-        <p className="font-body text-text-secondary text-sm mt-3 leading-relaxed">
-          Have a project in mind, or just want to say hi? Drop a message.
-        </p>
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-8 flex flex-col gap-5"
-          noValidate
-        >
-          <input
-            type="text"
-            name="website"
-            value={form.website}
-            onChange={handleChange}
-            tabIndex={-1}
-            autoComplete="off"
-            className="absolute opacity-0 pointer-events-none h-0 w-0"
-            aria-hidden="true"
-          />
-          <label className="flex flex-col gap-1.5">
-            <span className="font-body text-text-primary font-medium text-sm">
-              Your name
+    <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <SectionHead index="04" label="Contact" title="Let's build something" accent="together." />
+
+      <div className="mt-14 grid gap-12 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <p className="text-lg leading-relaxed text-text-secondary">
+            I'm open to full-stack and product-engineering roles. If you're hiring, or just want to
+            talk shop, email is the fastest way to reach me.
+          </p>
+          <button
+            type="button"
+            onClick={() => copyEmail(toast)}
+            className="group mt-8 block text-left"
+            aria-label={`Copy ${EMAIL} to the clipboard`}
+          >
+            <span className="label">Email · click to copy</span>
+            <span className="mt-2 block break-all font-display text-2xl font-semibold tracking-tight underline decoration-accent decoration-2 underline-offset-8 transition-colors group-hover:text-accent sm:text-3xl">
+              {EMAIL}
             </span>
+          </button>
+          <ul className="mt-10 flex flex-wrap gap-2">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer" className="btn-ghost min-h-[40px] px-4 text-xs">
+                  {s.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <form onSubmit={handleSubmit} noValidate className="card relative space-y-5 p-6 sm:p-8">
             <input
               type="text"
-              name="name"
-              value={form.name}
+              name="website"
+              value={form.website}
               onChange={handleChange}
-              placeholder="What’s your name?"
-              className={fieldClass}
-              disabled={loading}
+              tabIndex={-1}
+              autoComplete="off"
+              className="pointer-events-none absolute h-0 w-0 opacity-0"
+              aria-hidden="true"
             />
-            {errors.name ? (
-              <p className={styles.errorText}>{errors.name}</p>
-            ) : null}
-          </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="font-body text-text-primary font-medium text-sm">
-              Your email
-            </span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="you@example.com"
-              className={fieldClass}
-              disabled={loading}
-            />
-            {errors.email ? (
-              <p className={styles.errorText}>{errors.email}</p>
-            ) : null}
-          </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="font-body text-text-primary font-medium text-sm">
-              Message
-            </span>
-            <textarea
-              rows={5}
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="What would you like to say?"
-              className={`${fieldClass} resize-none`}
-              disabled={loading}
-            />
-            {errors.message ? (
-              <p className={styles.errorText}>{errors.message}</p>
-            ) : null}
-          </label>
-          <button
-            type="submit"
-            disabled={loading}
-            className="mt-1 min-h-[48px] px-6 py-3 rounded-full bg-accent text-bg font-semibold text-sm hover:bg-accent/90 hover:shadow-glow disabled:opacity-60 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg self-start"
-          >
-            {loading ? "Sending…" : "Send message"}
-          </button>
-        </form>
-      </m.div>
-      <m.aside
-        variants={slideIn("right", "tween", 0.2, 0.6)}
-        className="w-full lg:max-w-sm space-y-4"
-      >
-        <div className="rounded-2xl border border-white/[0.06] bg-bg-card/40 p-6">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-accent font-medium">
-            Currently
-          </p>
-          <p className="font-display text-text-primary text-lg mt-2">
-            Full-stack at Pazy
-          </p>
-          <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed">
-            Full-stack developer at Pazy. Open to interesting work.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-white/[0.06] bg-bg-card/40 p-6">
-          <p className="text-[11px] uppercase tracking-[0.22em] text-text-muted font-medium">
-            Email
-          </p>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="font-body text-text-primary text-sm mt-2 inline-block hover:text-accent transition-colors break-all"
-          >
-            {CONTACT_EMAIL}
-          </a>
-        </div>
-      </m.aside>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field label="Your name" error={errors.name} id="name">
+                <input id="name" name="name" type="text" autoComplete="name" value={form.name} onChange={handleChange} placeholder="Jane Doe" className={fieldClass} disabled={loading} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
+              </Field>
+              <Field label="Your email" error={errors.email} id="email">
+                <input id="email" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} placeholder="jane@company.com" className={fieldClass} disabled={loading} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
+              </Field>
+            </div>
+            <Field label="Message" error={errors.message} id="message">
+              <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Tell me about the role or the project." className={`${fieldClass} resize-none`} disabled={loading} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} />
+            </Field>
+            <Magnetic>
+              <button type="submit" disabled={loading} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60">
+                {loading ? "Sending…" : "Send message"} <span aria-hidden="true">→</span>
+              </button>
+            </Magnetic>
+          </form>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Field({ label, error, id, children }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
+      </label>
+      {children}
+      {error ? (
+        <p id={`${id}-error`} className="text-sm text-accent">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
-};
-
-export default SectionWrapper(Contact, "contact");
+}
