@@ -47,7 +47,7 @@ const About = () => {
         {journeySteps.map((item, index) => (
           <li
             key={item.step}
-            className="relative py-8 sm:py-10 sm:pr-8 border-b border-white/[0.08] lg:border-b-0 lg:border-r lg:last:border-r-0 border-white/[0.08] min-w-0"
+            className={`relative py-8 sm:py-10 sm:pr-8 ${index % 2 ? "sm:pl-8" : ""} ${index ? "lg:pl-8" : ""} border-b border-white/[0.08] lg:border-b-0 lg:border-r lg:last:border-r-0 border-white/[0.08] min-w-0`}
           >
             <span className="font-body text-accent text-xs font-semibold tabular-nums tracking-[0.2em]">
               {item.step}
@@ -58,12 +58,6 @@ const About = () => {
             <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed max-w-[16rem]">
               {item.description}
             </p>
-            {index < journeySteps.length - 1 ? (
-              <span
-                className="hidden lg:block absolute top-10 -right-px w-2 h-2 rounded-full bg-accent/80 translate-x-1/2"
-                aria-hidden
-              />
-            ) : null}
           </li>
         ))}
       </m.ol>
