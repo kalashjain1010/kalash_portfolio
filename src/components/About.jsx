@@ -21,7 +21,7 @@ const About = () => {
           variants={fadeIn("up", "tween", 0.1, 0.6)}
           className="lg:col-span-7 font-serif text-[1.35rem] sm:text-[1.65rem] md:text-[1.85rem] leading-[1.35] tracking-[-0.02em] text-text-primary"
         >
-          I’m a full stack developer who owns the path from blank page to
+          I’m a full-stack developer who owns the path from blank page to
           production — product sense, UI precision, and backends that stay up
           when usage jumps.
         </motion.p>

@@ -32,7 +32,7 @@ const Content = () => {
           transition={{ duration: 0.7, ease }}
           className="font-body text-[11px] sm:text-xs font-semibold uppercase tracking-[0.35em] text-accent"
         >
-          Full stack · Bengaluru
+          Full-stack · Bengaluru
         </motion.p>
 
         <h1 className={`${styles.heroHeadText} mt-4 sm:mt-5`}>
@@ -65,7 +65,7 @@ const Content = () => {
           transition={{ duration: 0.7, delay: show ? 0.18 : 0, ease }}
           className={styles.heroSubText}
         >
-          I design and ship product end to end — interfaces people feel, systems
+          I design and ship products end to end — interfaces people feel, systems
           that hold up. Currently building at Pazy.
         </motion.p>
 

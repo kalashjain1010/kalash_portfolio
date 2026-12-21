@@ -73,7 +73,7 @@ const Social = () => {
             Kalash Jain
           </p>
           <p className="font-body text-text-muted text-sm mt-2">
-            Full stack developer · Built with care.
+            Full-stack developer · Built with care.
           </p>
         </div>
         <p className="font-body text-text-muted text-xs tracking-wide uppercase">

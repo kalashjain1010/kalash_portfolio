@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
@@ -49,10 +48,12 @@ const Navbar = () => {
       }`}
     >
       <div className="w-full max-w-6xl mx-auto flex items-center justify-between min-w-0">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="group"
-          onClick={() => {
+          aria-label="Kalash Jain, back to top"
+          onClick={(e) => {
+            e.preventDefault();
             setActive("");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
@@ -60,7 +61,7 @@ const Navbar = () => {
           <span className="font-serif text-xl sm:text-2xl tracking-[-0.03em] text-text-primary group-hover:text-accent transition-colors">
             KJ
           </span>
-        </Link>
+        </a>
 
         <ul className="hidden md:flex items-center gap-1">
           {navLinks.map((item) => (

@@ -198,10 +198,10 @@ const Contact = () => {
             Currently
           </p>
           <p className="font-display text-text-primary text-lg mt-2">
-            Full stack at Pazy
+            Full-stack at Pazy
           </p>
           <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed">
-            Full stack developer at Pazy. Open to interesting work.
+            Full-stack developer at Pazy. Open to interesting work.
           </p>
         </div>
         <div className="rounded-2xl border border-white/[0.06] bg-bg-card/40 p-6">

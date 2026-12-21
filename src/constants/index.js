@@ -4,14 +4,10 @@ import {
   creator,
   web,
   chatgpt,
-  // ravi,
   reactjs,
   nodejs,
-  honeyuncle,
   tech4addiction,
-  seo,
   Zerociti,
-  HoneyUncle,
   threejs,
   express,
   vue,
@@ -26,8 +22,6 @@ import {
   sargam,
   expenseTracker,
   expenseTrackerMobile,
-  // personal,
-  // live
 } from "../assets";
 
 export const navLinks = [
@@ -172,37 +166,11 @@ const experiences = [
   },
 ];
 
-const testimonials = [
-  {
-    testimonial:
-      "Kalash is champ, straight forward to his goals and whatever he choose, never let it leave without completing. ",
-    name: "Ravi Pathak",
-    designation: "ASE Intern",
-    company: "Techion",
-    // image: ravi,
-  },
-  // {
-  //   testimonial:
-  //     "I've never met a web developer who truly cares about their clients' success like Rick does.",
-  //   name: "Chris Brown",
-  //   designation: "COO",
-  //   company: "DEF Corp",
-  //   image: "https://randomuser.me/api/portraits/men/5.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-  //   name: "Lisa Wang",
-  //   designation: "CTO",
-  //   company: "456 Enterprises",
-  //   image: "https://randomuser.me/api/portraits/women/6.jpg",
-  // },
-];
 const projects = [
   {
     name: "Expense Tracker",
     description:
-      "Personal money tracker for everyone — Google Sign-In, auto-created spreadsheet in your Drive, spend / income / card, and a dashboard. Your sheet, your data. Companion Android SMS import lives in a separate repo.",
+      "A personal money tracker: sign in with Google, get a spreadsheet created in your Drive, and log spends, income, and card payments with a dashboard on top. Your sheet, your data. An Android companion imports spends from SMS.",
     tags: [
       {
         name: "React",
@@ -225,7 +193,7 @@ const projects = [
   {
     name: "Expense Tracker SMS",
     description:
-      "Android app that reads bank / UPI debit SMS, suggests a category, and after you confirm writes into the same Google Sheet as the web app. Confirm & next, skip, and clear-all review flow.",
+      "An Android app that reads bank and UPI debit SMS, suggests a category, and writes each confirmed spend to the same Google Sheet as the web app. Review imports one by one: confirm, skip, or clear all.",
     tags: [
       {
         name: "React Native",
@@ -293,9 +261,9 @@ const projects = [
     minImg: github,
   },
   {
-    name: "Shoe-Store",
+    name: "Shoe Store",
     description:
-      "An e-commerce shoe store with catalog, orders, and an admin dashboard. Next.js and Strapi.",
+      "An e-commerce shoe store with a catalog, cart, Stripe checkout, and a Strapi admin. Built with Next.js and Tailwind.",
     tags: [
       {
         name: "Next.js",
@@ -317,20 +285,20 @@ const projects = [
   },
 
   {
-    name: "Speed Types",
+    name: "Speed Type",
     description:
-      "A typing speed game with a timer and accuracy tracking. Built with React and Vite.",
+      "A typing speed test with a timer, live WPM, and accuracy tracking. Built with React and Material UI.",
     tags: [
       {
         name: "React",
         color: "blue-text-gradient",
       },
       {
-        name: "Vite",
+        name: "Material UI",
         color: "green-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "styled-components",
         color: "pink-text-gradient",
       },
     ],
@@ -342,7 +310,7 @@ const projects = [
   {
     name: "Reddit Clone",
     description:
-      "A Reddit clone with posts, votes, comments, and communities. Next.js, Chakra UI, and Firebase.",
+      "A Reddit clone with posts, votes, comments, and communities. Built with Next.js, Chakra UI, and Firebase.",
     tags: [
       {
         name: "Next.js",
@@ -383,17 +351,21 @@ const projects = [
     minImg: github,
   },
   {
-    name: "Kanban board",
+    name: "Kanban Board",
     description:
-      "A Kanban board to add, move, and delete tasks. Next.js and Tailwind.",
+      "A drag-and-drop Kanban board for adding, moving, and deleting columns and tasks. Built with React, TypeScript, and dnd-kit.",
     tags: [
       {
-        name: "Next.js",
+        name: "React",
         color: "blue-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "TypeScript",
         color: "green-text-gradient",
+      },
+      {
+        name: "dnd-kit",
+        color: "pink-text-gradient",
       },
     ],
     image: kanban,
@@ -404,7 +376,7 @@ const projects = [
   {
     name: "Who Am I?",
     description:
-      "A live comedy quiz game — 50 rounds of cryptic clues about famous personalities. Built for game nights with friends. Features clue-by-clue reveals, Wikipedia photo fetch, confetti, and explanation of every hint.",
+      "A live comedy quiz game with 50 rounds of cryptic clues about famous people, built for game nights with friends. Clues reveal one by one, with Wikipedia photos, confetti, and an explanation for every hint.",
     tags: [
       {
         name: "React",
@@ -426,4 +398,4 @@ const projects = [
   },
 ];
 
-export { services, journeySteps, technologies, experiences, testimonials, projects };
+export { services, journeySteps, technologies, experiences, projects };

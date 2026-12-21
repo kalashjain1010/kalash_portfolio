@@ -28,7 +28,10 @@ const MarqueeRow = ({ reverse = false }) => (
               className="w-6 h-6 object-contain opacity-70 group-hover:opacity-100 transition-opacity"
             />
           ) : (
-            <span className="w-6 h-6 rounded-md border border-white/10 flex items-center justify-center text-[10px] font-semibold text-accent">
+            <span
+              aria-hidden
+              className="w-6 h-6 rounded-md border border-white/10 flex items-center justify-center text-[10px] font-semibold text-accent"
+            >
               {tech.title.slice(0, 2)}
             </span>
           )}
