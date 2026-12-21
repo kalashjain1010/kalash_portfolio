@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { menu, close } from "../assets";
+
+// Contact gets its own highlighted button
+const linkItems = navLinks.filter((item) => item.id !== "contact");
 
 const Navbar = () => {
   const [active, setActive] = useState("");
@@ -38,7 +40,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <motion.nav
+    <m.nav
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, delay: 2.4 }}
@@ -49,10 +51,12 @@ const Navbar = () => {
       }`}
     >
       <div className="w-full max-w-6xl mx-auto flex items-center justify-between min-w-0">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="group"
-          onClick={() => {
+          aria-label="Kalash Jain, back to top"
+          onClick={(e) => {
+            e.preventDefault();
             setActive("");
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
@@ -60,10 +64,10 @@ const Navbar = () => {
           <span className="font-serif text-xl sm:text-2xl tracking-[-0.03em] text-text-primary group-hover:text-accent transition-colors">
             KJ
           </span>
-        </Link>
+        </a>
 
         <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((item) => (
+          {linkItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
@@ -101,7 +105,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      <motion.div
+      <m.div
         initial={false}
         animate={{
           opacity: toggle ? 1 : 0,
@@ -110,14 +114,14 @@ const Navbar = () => {
         className="fixed inset-0 top-[64px] md:hidden bg-bg/95 backdrop-blur-xl z-40"
         onClick={() => setToggle(false)}
       />
-      <motion.div
+      <m.div
         initial={false}
         animate={{ x: toggle ? 0 : "100%" }}
         transition={{ type: "spring", damping: 26, stiffness: 220 }}
         className="fixed top-[64px] right-0 bottom-0 w-[min(300px,88vw)] md:hidden z-50 bg-bg-elevated border-l border-white/[0.07] p-6"
       >
         <ul className="flex flex-col gap-1">
-          {navLinks.map((item) => (
+          {linkItems.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
@@ -143,8 +147,8 @@ const Navbar = () => {
             </a>
           </li>
         </ul>
-      </motion.div>
-    </motion.nav>
+      </m.div>
+    </m.nav>
   );
 };
 

@@ -3,19 +3,14 @@ import {
   backend,
   creator,
   web,
-  chatgpt,
-  // ravi,
   reactjs,
   nodejs,
-  honeyuncle,
   tech4addiction,
-  seo,
-  Zerociti,
-  HoneyUncle,
+  speedtype,
+  threadly,
   threejs,
   express,
   vue,
-  github,
   colab,
   create,
   wordcount,
@@ -26,8 +21,6 @@ import {
   sargam,
   expenseTracker,
   expenseTrackerMobile,
-  // personal,
-  // live
 } from "../assets";
 
 export const navLinks = [
@@ -172,37 +165,11 @@ const experiences = [
   },
 ];
 
-const testimonials = [
-  {
-    testimonial:
-      "Kalash is champ, straight forward to his goals and whatever he choose, never let it leave without completing. ",
-    name: "Ravi Pathak",
-    designation: "ASE Intern",
-    company: "Techion",
-    // image: ravi,
-  },
-  // {
-  //   testimonial:
-  //     "I've never met a web developer who truly cares about their clients' success like Rick does.",
-  //   name: "Chris Brown",
-  //   designation: "COO",
-  //   company: "DEF Corp",
-  //   image: "https://randomuser.me/api/portraits/men/5.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-  //   name: "Lisa Wang",
-  //   designation: "CTO",
-  //   company: "456 Enterprises",
-  //   image: "https://randomuser.me/api/portraits/women/6.jpg",
-  // },
-];
 const projects = [
   {
     name: "Expense Tracker",
     description:
-      "Personal money tracker for everyone — Google Sign-In, auto-created spreadsheet in your Drive, spend / income / card, and a dashboard. Your sheet, your data. Companion Android SMS import lives in a separate repo.",
+      "A personal money tracker: sign in with Google, get a spreadsheet created in your Drive, and log spends, income, and card payments with a dashboard on top. Your sheet, your data. An Android companion imports spends from SMS.",
     tags: [
       {
         name: "React",
@@ -220,12 +187,11 @@ const projects = [
     image: expenseTracker,
     project_link: "https://trackexpense.vercel.app",
     source_code_link: "https://github.com/kalashjain1010/expense-tracker",
-    minImg: github,
   },
   {
     name: "Expense Tracker SMS",
     description:
-      "Android app that reads bank / UPI debit SMS, suggests a category, and after you confirm writes into the same Google Sheet as the web app. Confirm & next, skip, and clear-all review flow.",
+      "An Android app that reads bank and UPI debit SMS, suggests a category, and writes each confirmed spend to the same Google Sheet as the web app. Review imports one by one: confirm, skip, or clear all.",
     tags: [
       {
         name: "React Native",
@@ -243,23 +209,22 @@ const projects = [
     image: expenseTrackerMobile,
     project_link: "https://github.com/kalashjain1010/expense-tracker-mobile",
     source_code_link: "https://github.com/kalashjain1010/expense-tracker-mobile",
-    minImg: github,
   },
   {
     name: "Sargam",
     description:
-      "A 30-day guitar theory course: tuner, movable scale boxes, Hindi film songs as ear tests, and a mic coach. Built with React, TypeScript, and acoustic guitar samples.",
+      "A free 30-day guitar theory course: tuner, metronome, movable scale boxes, Hindi film songs as ear tests, daily progress and streaks, and a mic coach. Built with React, TypeScript, and acoustic guitar samples.",
     tags: [
       {
         name: "React",
         color: "blue-text-gradient",
       },
       {
-        name: "Vite",
+        name: "TypeScript",
         color: "green-text-gradient",
       },
       {
-        name: "TypeScript",
+        name: "Web Audio",
         color: "pink-text-gradient",
       },
     ],
@@ -267,66 +232,63 @@ const projects = [
     imageFit: "object-top",
     project_link: "https://sargam-theta.vercel.app",
     source_code_link: "https://github.com/kalashjain1010/sargam",
-    minImg: github,
   },
   {
     name: "Cre8Team",
     description:
-      "A hiring platform where companies post work and people apply. Built with an international team using Next.js and Firebase.",
+      "Post a side project and find people to build it with. Browse by skill, apply in a minute, and review applicants in one place, with skills suggested from the project description. Built with an international team; security rules keep applicant emails private.",
     tags: [
       {
         name: "Next.js",
         color: "blue-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Firebase",
         color: "green-text-gradient",
       },
       {
-        name: "Firebase",
+        name: "Tailwind",
         color: "pink-text-gradient",
       },
     ],
     image: create,
+    imageFit: "object-top",
     project_link: "https://cre8-iota.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Colab",
-    minImg: github,
   },
   {
-    name: "Shoe-Store",
+    name: "Speed Type",
     description:
-      "An e-commerce shoe store with catalog, orders, and an admin dashboard. Next.js and Strapi.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Tailwind",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Strapi",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: shoestore,
-    project_link: "https://shoe-store-tan.vercel.app/",
-    source_code_link: "https://github.com/kalashjain1010/Shoe-store",
-    minImg: github,
-  },
-
-  {
-    name: "Speed Types",
-    description:
-      "A typing speed game with a timer and accuracy tracking. Built with React and Vite.",
+      "A typing test with time and word modes, punctuation and numbers, a per-second WPM chart, personal bests, and a weak-key drill built from your own mistakes. Scoring is unit-tested.",
     tags: [
       {
         name: "React",
         color: "blue-text-gradient",
       },
       {
+        name: "TypeScript",
+        color: "green-text-gradient",
+      },
+      {
         name: "Vite",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: speedtype,
+    project_link: "https://speed-type-liart.vercel.app/",
+    source_code_link: "https://github.com/kalashjain1010/Speed-type",
+  },
+  {
+    name: "Shoe Store",
+    description:
+      "A storefront with search, filters, a wishlist, a size-aware bag that survives reloads, and a demo checkout that never charges. The catalog ships with the app, so the site never depends on a backend being up.",
+    tags: [
+      {
+        name: "Next.js",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Redux Toolkit",
         color: "green-text-gradient",
       },
       {
@@ -334,15 +296,14 @@ const projects = [
         color: "pink-text-gradient",
       },
     ],
-    image: Zerociti,
-    project_link: "https://speed-type-liart.vercel.app/",
-    source_code_link: "https://github.com/kalashjain1010/Speed-type",
-    minImg: github,
+    image: shoestore,
+    project_link: "https://shoe-store-tan.vercel.app/",
+    source_code_link: "https://github.com/kalashjain1010/Shoe-store",
   },
   {
-    name: "Reddit Clone",
+    name: "Threadly",
     description:
-      "A Reddit clone with posts, votes, comments, and communities. Next.js, Chakra UI, and Firebase.",
+      "A community discussion app: create and join communities, post text and images, vote, comment, and search. Dark mode, plus a free on-device AI summary of any thread. Firestore and Storage security rules are covered by emulator tests.",
     tags: [
       {
         name: "Next.js",
@@ -357,54 +318,15 @@ const projects = [
         color: "pink-text-gradient",
       },
     ],
-    image: chatgpt,
+    image: threadly,
+    imageFit: "object-top",
     project_link: "https://github.com/kalashjain1010/Redit",
     source_code_link: "https://github.com/kalashjain1010/Redit",
-    minImg: github,
   },
-
   {
     name: "Word Counter",
     description:
-      "A React utility that counts words and characters, with case conversion.",
-    tags: [
-      {
-        name: "React",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Bootstrap",
-        color: "green-text-gradient",
-      },
-    ],
-    image: wordcount,
-    project_link: "https://regal-profiterole-d32bda.netlify.app/",
-    source_code_link: "https://github.com/kalashjain1010/WordCounterUsingReact",
-    minImg: github,
-  },
-  {
-    name: "Kanban board",
-    description:
-      "A Kanban board to add, move, and delete tasks. Next.js and Tailwind.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Tailwind",
-        color: "green-text-gradient",
-      },
-    ],
-    image: kanban,
-    project_link: "https://kanban-board-neon-ten.vercel.app/",
-    source_code_link: "https://github.com/kalashjain1010/Kanban-board",
-    minImg: github,
-  },
-  {
-    name: "Who Am I?",
-    description:
-      "A live comedy quiz game — 50 rounds of cryptic clues about famous personalities. Built for game nights with friends. Features clue-by-clue reveals, Wikipedia photo fetch, confetti, and explanation of every hint.",
+      "A private writing tool: live counts, reading and speaking time, platform limits, readability and keyword checks, undoable text tools, autosave, and an on-device AI summary. Nothing leaves the browser.",
     tags: [
       {
         name: "React",
@@ -415,15 +337,61 @@ const projects = [
         color: "green-text-gradient",
       },
       {
-        name: "Canvas API",
+        name: "Chrome built-in AI",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: wordcount,
+    imageFit: "object-top",
+    project_link: "https://regal-profiterole-d32bda.netlify.app/",
+    source_code_link: "https://github.com/kalashjain1010/WordCounterUsingReact",
+  },
+  {
+    name: "Kanban Board",
+    description:
+      "A drag-and-drop board with task details (priority, due date, notes), search and priority filters, undo, dark mode, and JSON import and export. Everything is saved in the browser.",
+    tags: [
+      {
+        name: "React",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "TypeScript",
+        color: "green-text-gradient",
+      },
+      {
+        name: "dnd-kit",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: kanban,
+    imageFit: "object-top",
+    project_link: "https://kanban-board-neon-ten.vercel.app/",
+    source_code_link: "https://github.com/kalashjain1010/Kanban-board",
+  },
+  {
+    name: "Nation Wants to Guess",
+    description:
+      "Two party games for one big screen, a host, and a loud room. Who Am I? reveals cryptic clues about famous people one at a time; Pick Me Behaviour mixes trivia with traps. Scoreboard, round timer, and full-screen mode.",
+    tags: [
+      {
+        name: "React",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Vite",
+        color: "green-text-gradient",
+      },
+      {
+        name: "Party game",
         color: "pink-text-gradient",
       },
     ],
     image: whoami,
+    imageFit: "object-top",
     project_link: "https://who-am-i-one-eta.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/who_am_i",
-    minImg: github,
   },
 ];
 
-export { services, journeySteps, technologies, experiences, testimonials, projects };
+export { services, journeySteps, technologies, experiences, projects };

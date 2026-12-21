@@ -1,11 +1,11 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { staggerContainer } from "../utils/motion";
 
 const SectionWrapper2 = (Component, idName) =>
   function HOC() {
     return (
-      <motion.section
+      <m.section
         variants={staggerContainer()}
         initial="hidden"
         whileInView="show"
@@ -14,7 +14,7 @@ const SectionWrapper2 = (Component, idName) =>
         className={`${styles.padding} max-w-6xl mx-auto relative z-0 min-w-0 w-full`}
       >
         <Component />
-      </motion.section>
+      </m.section>
     );
   };
 
