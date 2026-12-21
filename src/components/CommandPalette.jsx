@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { RESUME_URL, featured, navLinks, projects, socials } from "../constants";
 import { copyEmail, scrollToId } from "../lib";
 import { useToast } from "./Toast";
@@ -29,13 +29,15 @@ export default function CommandPalette({ isOpen, onClose, dark, onToggleTheme })
   const q = query.trim().toLowerCase();
   const results = q ? items.filter((i) => `${i.group} ${i.label}`.toLowerCase().includes(q)) : items;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return undefined;
     restoreRef.current = document.activeElement;
-    setQuery("");
-    setActive(0);
-    requestAnimationFrame(() => inputRef.current?.focus());
-    return () => restoreRef.current?.focus?.({ preventScroll: true });
+    inputRef.current?.focus();
+    return () => {
+      setQuery("");
+      setActive(0);
+      restoreRef.current?.focus?.({ preventScroll: true });
+    };
   }, [isOpen]);
 
   useEffect(() => setActive(0), [query]);
