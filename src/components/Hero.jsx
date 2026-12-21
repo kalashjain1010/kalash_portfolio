@@ -1,194 +1,182 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
+import { featured, projects, stack } from "../constants";
+import { copyEmail, shortcutLabel, useIstTime } from "../lib";
+import { useToast } from "./Toast";
 
-const DOT_DENSITY = 0.00042;
-const MIN_NODES = 280;
-const MAX_NODES = 620;
-const LINE_RADIUS = 130;
-const MAX_LEGS = 7;
-const LERP = 0.075;
+const allProjects = [...featured, ...projects];
+const liveCount = allProjects.filter((p) => p.live).length;
 
-const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
-function legPath(from, to, node, t, vel) {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const dist = Math.hypot(dx, dy) || 1;
-  const ux = dx / dist;
-  const uy = dy / dist;
-  const px = -uy * node.side;
-  const py = ux * node.side;
+export default function Hero({ onOpenPalette }) {
+  const toast = useToast();
+  const time = useIstTime();
 
-  const walk = Math.sin(t * node.freq + node.phase);
-  const walk2 = Math.sin(t * node.freq * 1.15 + node.phase + 1.2);
-  const speed = Math.hypot(vel.x, vel.y);
-  const trail = Math.min(1, speed * 10);
+  const facts = [
+    { big: "2023", small: "Joined Pazy as an intern. Full-time since May 2024." },
+    { big: "20x", small: "Pazy's growth in valuation since I joined." },
+    { big: `${allProjects.length}`, small: `Side projects built, ${liveCount} of them live.` },
+    { big: time, small: "Bengaluru, India (IST)." },
+  ];
 
-  const knee = node.amp * dist * (0.5 + 0.5 * walk);
-  const ankle = node.amp * dist * (0.28 + 0.45 * walk2);
+  return (
+    <section id="top" className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pt-36">
+      <m.div {...rise(0)} className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span className="label">Kalash Jain · Full-stack engineer</span>
+        <span className="inline-flex items-center gap-2 rounded-full border border-line/15 bg-bg-card px-3 py-1 text-xs font-medium">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          Open to new roles
+        </span>
+      </m.div>
 
-  const k1x = from.x + ux * dist * 0.32 + px * knee - vel.x * 8 * trail;
-  const k1y = from.y + uy * dist * 0.32 + py * knee - vel.y * 8 * trail;
-  const k2x = from.x + ux * dist * 0.68 + px * ankle - vel.x * 4 * trail;
-  const k2y = from.y + uy * dist * 0.68 + py * ankle - vel.y * 4 * trail;
+      <div className="mt-8 grid items-end gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <m.h1
+            {...rise(0.08)}
+            className="font-display text-[clamp(3.1rem,9vw,7.75rem)] font-semibold leading-[0.88] tracking-[-0.045em]"
+          >
+            I build software
+            <br />
+            that{" "}
+            <span className="font-serif font-normal italic tracking-[-0.02em] text-accent">
+              moves money.
+            </span>
+          </m.h1>
+          <m.p
+            {...rise(0.18)}
+            className="mt-8 max-w-xl text-lg leading-relaxed text-text-secondary sm:text-xl"
+          >
+            I'm a full-stack engineer at{" "}
+            <strong className="font-semibold text-text-primary">Pazy</strong>, a B2B fintech.
+            Since 2023 I've shipped payments, approvals and procurement features end to end, from
+            the PostgreSQL schema to the Vue component.
+          </m.p>
+          <m.div {...rise(0.26)} className="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#work" className="btn-primary">
+              See my work <span aria-hidden="true">↓</span>
+            </a>
+            <button type="button" onClick={() => copyEmail(toast)} className="btn-ghost">
+              Copy email
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              className="hidden items-center gap-2 px-2 text-sm text-text-muted transition-colors hover:text-text-primary md:inline-flex"
+            >
+              or press
+              <kbd className="rounded-md border border-line/20 bg-bg-card px-1.5 py-0.5 font-mono text-xs text-text-primary">
+                {shortcutLabel}
+              </kbd>
+            </button>
+          </m.div>
+        </div>
 
-  return `M ${from.x} ${from.y} C ${k1x} ${k1y} ${k2x} ${k2y} ${to.x} ${to.y}`;
+        <m.div {...rise(0.3)} className="lg:col-span-5">
+          <BillCard />
+        </m.div>
+      </div>
+
+      <m.dl {...rise(0.4)} className="mt-20 grid grid-cols-2 border-y rule lg:grid-cols-4">
+        {facts.map((f, i) => (
+          <div
+            key={f.small}
+            className={`flex flex-col gap-2 py-6 pr-4 ${i % 2 ? "border-l rule pl-4 sm:pl-6" : ""} ${
+              i === 2 ? "border-t rule lg:border-l lg:border-t-0 lg:pl-6" : ""
+            } ${i === 3 ? "border-t rule lg:border-t-0" : ""}`}
+          >
+            <dt className="order-2 text-sm leading-snug text-text-secondary">{f.small}</dt>
+            <dd className="order-1 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+              {f.big}
+            </dd>
+          </div>
+        ))}
+      </m.dl>
+
+      <p className="sr-only">Tools I use: {stack.join(", ")}.</p>
+    </section>
+  );
 }
 
-const Astro = ({ position, nodes, bounds, t, vel }) => {
-  const safePos = !bounds
-    ? position
-    : {
-        x: clamp(position.x, 0, bounds.w),
-        y: clamp(position.y, 0, bounds.h),
-      };
+const STEPS = ["Submitted", "Approved", "Scheduled", "Paid"];
 
-  const nearby = [];
-  for (const node of nodes) {
-    const dx = node.x - safePos.x;
-    const dy = node.y - safePos.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist <= LINE_RADIUS && dist > 2) nearby.push({ node, dist });
-  }
-  nearby.sort((a, b) => a.dist - b.dist);
-  if (nearby.length > MAX_LEGS) nearby.length = MAX_LEGS;
+function BillCard() {
+  const reduce = useReducedMotion();
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    if (reduce) return undefined;
+    const id = setInterval(() => setTick((t) => (t + 1) % 6), 1300);
+    return () => clearInterval(id);
+  }, [reduce]);
+
+  const step = reduce ? STEPS.length - 1 : Math.min(tick, STEPS.length - 1);
+  const paid = step === STEPS.length - 1;
 
   return (
-    <svg
-      className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      {nodes.map((node) => (
-        <circle
-          key={`n-${node.id}`}
-          cx={bounds ? clamp(node.x, 0, bounds.w) : node.x}
-          cy={bounds ? clamp(node.y, 0, bounds.h) : node.y}
-          r={node.r}
-          fill={`rgba(200, 255, 74, ${node.o})`}
-        />
-      ))}
-      {nearby.map(({ node, dist }) => {
-        const walk = 0.55 + 0.45 * Math.sin(t * node.freq + node.phase);
-        return (
-          <path
-            key={`c-${node.id}`}
-            d={legPath(
-              safePos,
-              {
-                x: clamp(node.x, 0, bounds?.w ?? node.x),
-                y: clamp(node.y, 0, bounds?.h ?? node.y),
-              },
-              node,
-              t,
-              vel,
-            )}
-            fill="none"
-            stroke={`rgba(200, 255, 74, ${0.06 + 0.28 * (1 - dist / LINE_RADIUS) * walk})`}
-            strokeWidth={1 + 0.4 * walk}
-            strokeLinecap="round"
-          />
-        );
-      })}
-      <circle cx={safePos.x} cy={safePos.y} r="4.5" fill="#c8ff4a" />
-      <circle
-        cx={safePos.x}
-        cy={safePos.y}
-        r="14"
-        fill="none"
-        stroke="rgba(200,255,74,0.25)"
-        strokeWidth="1"
-      />
-    </svg>
+    <figure className="relative">
+      <div
+        role="img"
+        aria-label="Illustration: a vendor bill moving from submitted to approved, scheduled and paid."
+        className="card relative overflow-hidden p-6 sm:p-7"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="label">Bill · INV-2048</p>
+            <p className="mt-2 font-display text-xl font-semibold">Northwind Supplies</p>
+          </div>
+          <span className="rounded-full bg-accent/10 px-2.5 py-1 font-mono text-[11px] text-accent">
+            {STEPS[step]}
+          </span>
+        </div>
+
+        <p className="mt-6 font-display text-5xl font-semibold tracking-tight">
+          ₹48,500<span className="text-text-muted">.00</span>
+        </p>
+
+        <ol className="mt-7 space-y-3">
+          {STEPS.map((s, i) => {
+            const done = i <= step;
+            return (
+              <li key={s} className="flex items-center gap-3 text-sm">
+                <span
+                  className={`grid h-6 w-6 place-items-center rounded-full border text-[11px] transition-all duration-500 ${
+                    done
+                      ? "border-accent bg-accent text-accent-ink"
+                      : "border-line/20 text-text-muted"
+                  }`}
+                >
+                  {done ? "✓" : i + 1}
+                </span>
+                <span className={done ? "text-text-primary" : "text-text-muted"}>{s}</span>
+                {i === 1 ? (
+                  <span className="ml-auto font-mono text-[11px] text-text-muted">
+                    Finance + Ops, in parallel
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+
+        <div
+          className={`pointer-events-none absolute bottom-8 right-6 rotate-[-14deg] rounded-lg border-[3px] border-accent px-3 py-1 font-display text-3xl font-bold uppercase tracking-widest text-accent transition-all duration-500 ${
+            paid ? "scale-100 opacity-90" : "scale-150 opacity-0"
+          }`}
+        >
+          Paid
+        </div>
+      </div>
+      <figcaption className="mt-3 text-center font-mono text-[11px] text-text-muted">
+        The kind of flow I build at Pazy (illustrative data).
+      </figcaption>
+    </figure>
   );
-};
-
-/** Full-bleed interactive field — the site’s signature visual. */
-const Hero = () => {
-  const [nodes, setNodes] = useState([]);
-  const [astro, setAstro] = useState({ x: 0, y: 0, vx: 0, vy: 0, t: 0 });
-  const [bounds, setBounds] = useState(null);
-  const [enabled, setEnabled] = useState(true);
-  const cursorRef = useRef({ x: 0, y: 0 });
-  const astroRef = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) {
-      setEnabled(false);
-      return;
-    }
-
-    const scatter = (w, h) => {
-      const count = clamp(Math.round(w * h * DOT_DENSITY), MIN_NODES, MAX_NODES);
-      setBounds({ w, h });
-      setNodes(
-        Array.from({ length: count }, (_, id) => ({
-          id,
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: Math.random() < 0.18 ? 1.6 : 1.05,
-          o: 0.18 + Math.random() * 0.32,
-          phase: Math.random() * Math.PI * 2,
-          freq: 1.4 + Math.random() * 2.4,
-          side: Math.random() < 0.5 ? -1 : 1,
-          amp: 0.18 + Math.random() * 0.3,
-        })),
-      );
-      cursorRef.current = { x: w * 0.72, y: h * 0.38 };
-      astroRef.current = { x: w * 0.72, y: h * 0.38 };
-    };
-
-    scatter(window.innerWidth, window.innerHeight);
-    const onResize = () => scatter(window.innerWidth, window.innerHeight);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const onMove = (e) => {
-      cursorRef.current = { x: e.clientX, y: e.clientY };
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [enabled]);
-
-  useEffect(() => {
-    if (!enabled) return;
-    let raf;
-    const update = () => {
-      const cursor = cursorRef.current;
-      const prev = astroRef.current;
-      const x = prev.x + (cursor.x - prev.x) * LERP;
-      const y = prev.y + (cursor.y - prev.y) * LERP;
-      const vx = x - prev.x;
-      const vy = y - prev.y;
-      astroRef.current = { x, y };
-      setAstro({ x, y, vx, vy, t: performance.now() / 1000 });
-      raf = requestAnimationFrame(update);
-    };
-    raf = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf);
-  }, [enabled]);
-
-  return (
-    <div className="fixed inset-0 -z-10 overflow-hidden w-full h-full" aria-hidden>
-      <div className="absolute inset-0 bg-bg" />
-      {enabled ? (
-        <Astro
-          position={astro}
-          nodes={nodes}
-          bounds={bounds}
-          t={astro.t}
-          vel={{ x: astro.vx, y: astro.vy }}
-        />
-      ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(200,255,74,0.08),transparent_55%)]" />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-b from-bg/40 via-transparent to-bg pointer-events-none" />
-    </div>
-  );
-};
-
-export default Hero;
+}

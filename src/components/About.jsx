@@ -1,68 +1,56 @@
-import { m } from "framer-motion";
-import { styles } from "../styles";
-import { journeySteps } from "../constants";
-import { fadeIn, textVariant, textVariant1 } from "../utils/motion";
-import { SectionWrapper } from "../hoc";
+import { principles } from "../constants";
+import Reveal, { SectionHead } from "./Reveal";
 
-const About = () => {
+export default function About() {
   return (
-    <>
-      <m.p variants={textVariant()} className={styles.sectionLabel}>
-        About
-      </m.p>
-      <m.h2 variants={textVariant1()} className={styles.sectionHeadText}>
-        Built for the craft,
-        <br className="hidden sm:block" />
-        <span className="text-text-secondary"> not the résumé.</span>
-      </m.h2>
+    <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <SectionHead index="03" label="About" title="A bit about me" />
 
-      <div className="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-14 min-w-0">
-        <m.p
-          variants={fadeIn("up", "tween", 0.1, 0.6)}
-          className="lg:col-span-7 font-serif text-[1.35rem] sm:text-[1.65rem] md:text-[1.85rem] leading-[1.35] tracking-[-0.02em] text-text-primary"
-        >
-          I’m a full-stack developer who owns the path from blank page to
-          production — product sense, UI precision, and backends that stay up
-          when usage jumps.
-        </m.p>
-        <m.div
-          variants={fadeIn("up", "tween", 0.2, 0.6)}
-          className="lg:col-span-5 font-body text-text-secondary text-[15px] sm:text-base leading-relaxed space-y-4"
-        >
+      <div className="mt-14 grid gap-12 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <blockquote className="font-serif text-[clamp(2rem,3.6vw,3rem)] italic leading-[1.1] tracking-tight">
+            “The unglamorous parts are my favourite: the edge case, the slow query, the export that
+            times out.”
+          </blockquote>
+        </Reveal>
+
+        <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-text-secondary lg:col-span-7">
           <p>
-            At Pazy I ship with Nuxt, Node, Postgres, and Redis — frontend and
-            backend, in the same breath. Outside work I build tools people
-            actually open: trackers, games, learning apps.
+            I'm Kalash, a full-stack engineer based in Bengaluru. I joined Pazy as an intern in
+            December 2023, went full-time in May 2024, and now own features across the stack, from
+            the database schema to the interface finance teams use every day.
           </p>
-          <p className="text-text-muted text-sm">
-            Bengaluru · Open to ambitious product work.
+          <p>
+            Outside work, I build small apps that solve my own problems: a money tracker that
+            writes to your own Google Sheet, a guitar course for Indian learners, and party games
+            for friends. Building them end to end, including design, deployment and docs, keeps my
+            product sense sharp.
           </p>
-        </m.div>
+          <p>
+            I'm looking for a product-engineering team where I can own meaningful problems and keep
+            growing alongside strong engineers.
+          </p>
+        </Reveal>
       </div>
 
-      <m.ol
-        variants={fadeIn("", "", 0.15, 0.5)}
-        className="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-white/[0.08]"
-      >
-        {journeySteps.map((item, index) => (
-          <li
-            key={item.step}
-            className={`relative py-8 sm:py-10 sm:pr-8 ${index % 2 ? "sm:pl-8" : ""} ${index ? "lg:pl-8" : ""} border-b border-white/[0.08] lg:border-b-0 lg:border-r lg:last:border-r-0 border-white/[0.08] min-w-0`}
-          >
-            <span className="font-body text-accent text-xs font-semibold tabular-nums tracking-[0.2em]">
-              {item.step}
-            </span>
-            <h3 className="font-display font-semibold text-text-primary text-xl mt-4">
-              {item.title}
-            </h3>
-            <p className="font-body text-text-secondary text-sm mt-2 leading-relaxed max-w-[16rem]">
-              {item.description}
-            </p>
-          </li>
+      <h3 className="label mt-20">How I work</h3>
+      <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p, i) => (
+          <Reveal as="li" key={p.title} delay={i * 0.06} className="border-t-2 border-text-primary pt-5">
+            <p className="font-display text-xl font-semibold tracking-tight">{p.title}</p>
+            <p className="mt-2 leading-relaxed text-text-secondary">{p.body}</p>
+          </Reveal>
         ))}
-      </m.ol>
-    </>
-  );
-};
+      </ul>
 
-export default SectionWrapper(About, "about");
+      <Reveal className="mt-16 flex flex-col gap-2 rounded-3xl border border-line/10 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="label">Education</p>
+          <p className="mt-2 font-display text-xl font-semibold">B.Tech in Computer Science and Engineering</p>
+          <p className="text-text-secondary">Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore</p>
+        </div>
+        <p className="font-mono text-sm text-text-muted">2020 – 2024</p>
+      </Reveal>
+    </section>
+  );
+}

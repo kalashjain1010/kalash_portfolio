@@ -76,7 +76,7 @@ function ToastItem({ toast, onDismiss }) {
       ? "border-accent/40 bg-bg-card text-text-primary shadow-glow"
       : toast.tone === "error"
         ? "border-amber-400/40 bg-bg-card text-text-primary"
-        : "border-white/10 bg-bg-card text-text-primary";
+        : "border-line/15 bg-bg-card text-text-primary";
 
   const label =
     toast.tone === "success"

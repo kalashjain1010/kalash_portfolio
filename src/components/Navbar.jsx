@@ -1,155 +1,80 @@
 import { useEffect, useState } from "react";
-import { m } from "framer-motion";
-import { styles } from "../styles";
 import { navLinks } from "../constants";
-import { menu, close } from "../assets";
+import { shortcutLabel } from "../lib";
 
-// Contact gets its own highlighted button
-const linkItems = navLinks.filter((item) => item.id !== "contact");
-
-const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+export default function Navbar({ dark, onToggleTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const ids = navLinks.map((item) => item.id);
-    const els = ids.map((id) => document.getElementById(id)).filter(Boolean);
-    if (els.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const match = navLinks.find((item) => item.id === entry.target.id);
-            if (match) setActive(match.title);
-          }
-        });
-      },
-      { root: null, rootMargin: "-35% 0px -55% 0px", threshold: 0 },
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => els.forEach((el) => observer.unobserve(el));
-  }, []);
-
   return (
-    <m.nav
-      initial={{ y: -20, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, delay: 2.4 }}
-      className={`${styles.paddingX} fixed top-0 left-0 right-0 z-50 flex items-center py-4 transition-all duration-500 min-w-0 max-w-[100vw] ${
-        scrolled
-          ? "bg-bg/85 backdrop-blur-xl border-b border-white/[0.06]"
-          : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        scrolled ? "border-b rule bg-bg/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <div className="w-full max-w-6xl mx-auto flex items-center justify-between min-w-0">
-        <a
-          href="/"
-          className="group"
-          aria-label="Kalash Jain, back to top"
-          onClick={(e) => {
-            e.preventDefault();
-            setActive("");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          <span className="font-serif text-xl sm:text-2xl tracking-[-0.03em] text-text-primary group-hover:text-accent transition-colors">
-            KJ
-          </span>
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
+      >
+        <a href="#top" className="font-display text-xl font-bold tracking-tight">
+          kalash<span className="text-accent">.</span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-1">
-          {linkItems.map((item) => (
-            <li key={item.id}>
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((link) => (
+            <li key={link.id}>
               <a
-                href={`#${item.id}`}
-                className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active === item.title
-                    ? "text-accent"
-                    : "text-text-secondary hover:text-text-primary"
-                }`}
-                onClick={() => setActive(item.title)}
+                href={`#${link.id}`}
+                className="rounded-full px-3 py-2 text-sm text-text-secondary transition-colors hover:text-text-primary"
               >
-                {item.title}
+                {link.title}
               </a>
             </li>
           ))}
-          <li>
-            <a
-              href="#contact"
-              className="ml-3 min-h-[40px] inline-flex items-center px-5 py-2 rounded-full bg-accent text-bg font-semibold text-sm hover:brightness-110 transition-all"
-              onClick={() => setActive("Contact")}
-            >
-              Contact
-            </a>
-          </li>
         </ul>
 
-        <div className="md:hidden flex items-center">
+        <div className="flex items-center gap-2">
           <button
             type="button"
-            className="p-2 text-text-secondary hover:text-text-primary transition-colors"
-            onClick={() => setToggle(!toggle)}
-            aria-label={toggle ? "Close menu" : "Open menu"}
+            onClick={onOpenPalette}
+            aria-label="Open the command menu"
+            className="btn-ghost min-h-[40px] gap-2 px-3.5 text-xs"
           >
-            <img src={toggle ? close : menu} alt="" className="w-6 h-6" />
+            <span className="md:hidden">Menu</span>
+            <span className="hidden md:inline">Jump to</span>
+            <kbd className="hidden rounded-md border border-line/15 px-1.5 py-0.5 font-mono text-[10px] text-text-muted md:inline">
+              {shortcutLabel}
+            </kbd>
+          </button>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            className="grid h-10 w-10 place-items-center rounded-full border border-line/20 transition-colors hover:border-text-primary"
+          >
+            {dark ? <SunIcon /> : <MoonIcon />}
           </button>
         </div>
-      </div>
-
-      <m.div
-        initial={false}
-        animate={{
-          opacity: toggle ? 1 : 0,
-          pointerEvents: toggle ? "auto" : "none",
-        }}
-        className="fixed inset-0 top-[64px] md:hidden bg-bg/95 backdrop-blur-xl z-40"
-        onClick={() => setToggle(false)}
-      />
-      <m.div
-        initial={false}
-        animate={{ x: toggle ? 0 : "100%" }}
-        transition={{ type: "spring", damping: 26, stiffness: 220 }}
-        className="fixed top-[64px] right-0 bottom-0 w-[min(300px,88vw)] md:hidden z-50 bg-bg-elevated border-l border-white/[0.07] p-6"
-      >
-        <ul className="flex flex-col gap-1">
-          {linkItems.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`block px-3 py-3 font-medium ${
-                  active === item.title ? "text-accent" : "text-text-primary"
-                }`}
-                onClick={() => {
-                  setToggle(false);
-                  setActive(item.title);
-                }}
-              >
-                {item.title}
-              </a>
-            </li>
-          ))}
-          <li className="pt-4 mt-2 border-t border-white/[0.07]">
-            <a
-              href="#contact"
-              className="block px-3 py-3 rounded-full bg-accent text-bg font-semibold text-center"
-              onClick={() => setToggle(false)}
-            >
-              Contact
-            </a>
-          </li>
-        </ul>
-      </m.div>
-    </m.nav>
+      </nav>
+    </header>
   );
-};
+}
 
-export default Navbar;
+const SunIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
+
+const MoonIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </svg>
+);
