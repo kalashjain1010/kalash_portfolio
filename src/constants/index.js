@@ -263,7 +263,7 @@ const projects = [
   {
     name: "Shoe Store",
     description:
-      "An e-commerce shoe store with a catalog, cart, Stripe checkout, and a Strapi admin. Built with Next.js and Tailwind.",
+      "An e-commerce shoe store with a product catalog, size-aware cart, and a Strapi CMS backend. Built with Next.js, Redux, and Tailwind.",
     tags: [
       {
         name: "Next.js",
