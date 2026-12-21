@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
@@ -19,7 +19,7 @@ const ProjectCard = ({
   const mainLink = isLive ? project_link : source_code_link;
 
   return (
-    <motion.article
+    <m.article
       variants={fadeIn("up", "spring", index * 0.08, 0.5)}
       className="group relative flex flex-col overflow-hidden border border-white/[0.07] bg-bg-card/40 hover:border-accent/30 transition-colors duration-500 min-w-0"
     >
@@ -97,27 +97,27 @@ const ProjectCard = ({
           </a>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 };
 
 const Works = () => {
   return (
     <>
-      <motion.div variants={textVariant()}>
+      <m.div variants={textVariant()}>
         <p className={styles.sectionLabel}>Selected work</p>
         <h2 className={styles.sectionHeadText}>
           Projects that
           <span className="text-text-secondary"> shipped.</span>
         </h2>
-      </motion.div>
-      <motion.p
+      </m.div>
+      <m.p
         variants={fadeIn("", "", 0.1, 0.5)}
         className="font-body text-text-secondary text-sm sm:text-base max-w-xl leading-relaxed mt-5"
       >
         Product, tools, and experiments — from expense trackers people use daily
         to games built for a room full of friends.
-      </motion.p>
+      </m.p>
 
       <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 min-w-0">
         {projects.map((project, index) => (

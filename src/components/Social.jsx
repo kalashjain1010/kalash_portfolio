@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { textVariant, textVariant1 } from "../utils/motion";
 import { SectionWrapper } from "../hoc";
@@ -31,14 +31,14 @@ const links = [
 const Social = () => {
   return (
     <>
-      <motion.p variants={textVariant()} className={styles.sectionLabel}>
+      <m.p variants={textVariant()} className={styles.sectionLabel}>
         Elsewhere
-      </motion.p>
-      <motion.h2 variants={textVariant1()} className={styles.sectionHeadText}>
+      </m.p>
+      <m.h2 variants={textVariant1()} className={styles.sectionHeadText}>
         Find me
         <span className="text-text-secondary"> online.</span>
-      </motion.h2>
-      <motion.div
+      </m.h2>
+      <m.div
         variants={textVariant()}
         className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-white/[0.07] border border-white/[0.07]"
       >
@@ -66,7 +66,7 @@ const Social = () => {
             </span>
           </a>
         ))}
-      </motion.div>
+      </m.div>
       <footer className="mt-24 pt-8 border-t border-white/[0.07] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <p className="font-serif text-2xl sm:text-3xl tracking-[-0.03em] text-text-primary">

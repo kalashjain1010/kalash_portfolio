@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { journeySteps } from "../constants";
 import { fadeIn, textVariant, textVariant1 } from "../utils/motion";
@@ -7,25 +7,25 @@ import { SectionWrapper } from "../hoc";
 const About = () => {
   return (
     <>
-      <motion.p variants={textVariant()} className={styles.sectionLabel}>
+      <m.p variants={textVariant()} className={styles.sectionLabel}>
         About
-      </motion.p>
-      <motion.h2 variants={textVariant1()} className={styles.sectionHeadText}>
+      </m.p>
+      <m.h2 variants={textVariant1()} className={styles.sectionHeadText}>
         Built for the craft,
         <br className="hidden sm:block" />
         <span className="text-text-secondary"> not the résumé.</span>
-      </motion.h2>
+      </m.h2>
 
       <div className="mt-10 grid lg:grid-cols-12 gap-10 lg:gap-14 min-w-0">
-        <motion.p
+        <m.p
           variants={fadeIn("up", "tween", 0.1, 0.6)}
           className="lg:col-span-7 font-serif text-[1.35rem] sm:text-[1.65rem] md:text-[1.85rem] leading-[1.35] tracking-[-0.02em] text-text-primary"
         >
           I’m a full-stack developer who owns the path from blank page to
           production — product sense, UI precision, and backends that stay up
           when usage jumps.
-        </motion.p>
-        <motion.div
+        </m.p>
+        <m.div
           variants={fadeIn("up", "tween", 0.2, 0.6)}
           className="lg:col-span-5 font-body text-text-secondary text-[15px] sm:text-base leading-relaxed space-y-4"
         >
@@ -37,10 +37,10 @@ const About = () => {
           <p className="text-text-muted text-sm">
             Bengaluru · Open to ambitious product work.
           </p>
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.ol
+      <m.ol
         variants={fadeIn("", "", 0.15, 0.5)}
         className="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-white/[0.08]"
       >
@@ -66,7 +66,7 @@ const About = () => {
             ) : null}
           </li>
         ))}
-      </motion.ol>
+      </m.ol>
     </>
   );
 };

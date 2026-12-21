@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { experiences } from "../constants";
 import { textVariant, textVariant1 } from "../utils/motion";
@@ -7,19 +7,19 @@ import { SectionWrapper } from "../hoc";
 const ExperienceCard = ({ experience, index }) => {
   const current = index === 0;
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="relative pl-12 sm:pl-14"
+      className="group relative pl-12 sm:pl-14"
     >
       <span
         className={`absolute left-[11px] sm:left-[13px] top-2 h-3 w-3 rounded-full ${
           current ? "bg-accent" : "bg-white/25"
         }`}
       />
-      <div className="min-w-0 pb-12 border-b border-white/[0.06] last:border-0 last:pb-0">
+      <div className="min-w-0 pb-12 mb-12 border-b border-white/[0.06] group-last:border-0 group-last:pb-0 group-last:mb-0">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <p className="font-body text-text-muted text-xs font-semibold tracking-[0.14em] uppercase">
             {experience.date}
@@ -53,20 +53,20 @@ const ExperienceCard = ({ experience, index }) => {
           ))}
         </ul>
       </div>
-    </motion.article>
+    </m.article>
   );
 };
 
 const Experience = () => {
   return (
     <>
-      <motion.p variants={textVariant()} className={styles.sectionLabel}>
+      <m.p variants={textVariant()} className={styles.sectionLabel}>
         Experience
-      </motion.p>
-      <motion.h2 variants={textVariant1()} className={styles.sectionHeadText}>
+      </m.p>
+      <m.h2 variants={textVariant1()} className={styles.sectionHeadText}>
         Where I’ve
         <span className="text-text-secondary"> leveled up.</span>
-      </motion.h2>
+      </m.h2>
       <p className="font-body text-text-secondary mt-4 text-sm md:text-base max-w-xl leading-relaxed">
         From internships to owning product at a fast-growing fintech.
       </p>

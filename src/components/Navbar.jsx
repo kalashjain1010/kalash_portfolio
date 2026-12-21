@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { menu, close } from "../assets";
@@ -40,7 +40,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <motion.nav
+    <m.nav
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, delay: 2.4 }}
@@ -105,7 +105,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      <motion.div
+      <m.div
         initial={false}
         animate={{
           opacity: toggle ? 1 : 0,
@@ -114,7 +114,7 @@ const Navbar = () => {
         className="fixed inset-0 top-[64px] md:hidden bg-bg/95 backdrop-blur-xl z-40"
         onClick={() => setToggle(false)}
       />
-      <motion.div
+      <m.div
         initial={false}
         animate={{ x: toggle ? 0 : "100%" }}
         transition={{ type: "spring", damping: 26, stiffness: 220 }}
@@ -147,8 +147,8 @@ const Navbar = () => {
             </a>
           </li>
         </ul>
-      </motion.div>
-    </motion.nav>
+      </m.div>
+    </m.nav>
   );
 };
 

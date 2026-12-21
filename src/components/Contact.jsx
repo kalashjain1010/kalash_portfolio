@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
@@ -104,7 +104,7 @@ const Contact = () => {
 
   return (
     <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start min-w-0 w-full">
-      <motion.div
+      <m.div
         variants={slideIn("left", "tween", 0.2, 0.6)}
         className="flex-1 w-full max-w-xl rounded-2xl bg-bg-card/60 border border-white/[0.06] p-6 sm:p-8"
       >
@@ -188,8 +188,8 @@ const Contact = () => {
             {loading ? "Sending…" : "Send message"}
           </button>
         </form>
-      </motion.div>
-      <motion.aside
+      </m.div>
+      <m.aside
         variants={slideIn("right", "tween", 0.2, 0.6)}
         className="w-full lg:max-w-sm space-y-4"
       >
@@ -215,7 +215,7 @@ const Contact = () => {
             {CONTACT_EMAIL}
           </a>
         </div>
-      </motion.aside>
+      </m.aside>
     </div>
   );
 };

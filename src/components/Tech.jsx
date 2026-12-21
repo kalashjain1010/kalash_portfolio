@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { styles } from "../styles";
 import { technologies } from "../constants";
 import { textVariant, textVariant1 } from "../utils/motion";
@@ -53,13 +53,13 @@ const MarqueeRow = ({ reverse = false }) => (
 const Tech = () => {
   return (
     <>
-      <motion.p variants={textVariant()} className={styles.sectionLabel}>
+      <m.p variants={textVariant()} className={styles.sectionLabel}>
         Stack
-      </motion.p>
-      <motion.h2 variants={textVariant1()} className={styles.sectionHeadText}>
+      </m.p>
+      <m.h2 variants={textVariant1()} className={styles.sectionHeadText}>
         Tools I reach for
         <span className="text-text-secondary"> every day.</span>
-      </motion.h2>
+      </m.h2>
       <p className="font-body text-text-secondary mt-4 max-w-xl text-sm sm:text-base leading-relaxed">
         Frontend, backend, and data — chosen for speed of shipping and clarity
         under load.
