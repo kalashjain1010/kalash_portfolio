@@ -6,7 +6,7 @@ import github from "./github.webp";
 import linkedin from "./LinkedIn_1.webp";
 import menu from "./menu.svg";
 import close from "./close.svg";
-import chatgpt from "./chatgpt.webp";
+import threadly from "./threadly.webp";
 
 import instagram from "./Instagram_1.webp";
 import twitter from "./twitter.webp";
@@ -25,7 +25,7 @@ import pazy_logo from "./company/pazy.svg";
 
 import tech4addiction from "./company/tech4addiction.webp";
 
-import Zerociti from "./zerociti.webp";
+import speedtype from "./speedtype.webp";
 import create from "./create.webp";
 import wordcount from "./wordcount.webp";
 import shoestore from "./shoestore.webp";
@@ -47,7 +47,7 @@ export {
   linkedin,
   menu,
   close,
-  chatgpt,
+  threadly,
   colab,
   nodejs,
   reactjs,
@@ -55,7 +55,7 @@ export {
   express,
   vue,
   tech4addiction,
-  Zerociti,
+  speedtype,
   instagram,
   twitter,
   resume,

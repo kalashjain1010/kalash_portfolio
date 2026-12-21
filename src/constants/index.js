@@ -3,11 +3,11 @@ import {
   backend,
   creator,
   web,
-  chatgpt,
   reactjs,
   nodejs,
   tech4addiction,
-  Zerociti,
+  speedtype,
+  threadly,
   threejs,
   express,
   vue,
@@ -213,18 +213,18 @@ const projects = [
   {
     name: "Sargam",
     description:
-      "A 30-day guitar theory course: tuner, movable scale boxes, Hindi film songs as ear tests, and a mic coach. Built with React, TypeScript, and acoustic guitar samples.",
+      "A free 30-day guitar theory course: tuner, metronome, movable scale boxes, Hindi film songs as ear tests, daily progress and streaks, and a mic coach. Built with React, TypeScript, and acoustic guitar samples.",
     tags: [
       {
         name: "React",
         color: "blue-text-gradient",
       },
       {
-        name: "Vite",
+        name: "TypeScript",
         color: "green-text-gradient",
       },
       {
-        name: "TypeScript",
+        name: "Web Audio",
         color: "pink-text-gradient",
       },
     ],
@@ -236,40 +236,63 @@ const projects = [
   {
     name: "Cre8Team",
     description:
-      "A hiring platform where companies post work and people apply. Built with an international team using Next.js and Firebase.",
+      "Post a side project and find people to build it with. Browse by skill, apply in a minute, and review applicants in one place, with skills suggested from the project description. Built with an international team; security rules keep applicant emails private.",
     tags: [
       {
         name: "Next.js",
         color: "blue-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Firebase",
         color: "green-text-gradient",
       },
       {
-        name: "Firebase",
+        name: "Tailwind",
         color: "pink-text-gradient",
       },
     ],
     image: create,
+    imageFit: "object-top",
     project_link: "https://cre8-iota.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Colab",
   },
   {
+    name: "Speed Type",
+    description:
+      "A typing test with time and word modes, punctuation and numbers, a per-second WPM chart, personal bests, and a weak-key drill built from your own mistakes. Scoring is unit-tested.",
+    tags: [
+      {
+        name: "React",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "TypeScript",
+        color: "green-text-gradient",
+      },
+      {
+        name: "Vite",
+        color: "pink-text-gradient",
+      },
+    ],
+    image: speedtype,
+    project_link: "https://speed-type-liart.vercel.app/",
+    source_code_link: "https://github.com/kalashjain1010/Speed-type",
+  },
+  {
     name: "Shoe Store",
     description:
-      "An e-commerce shoe store with a product catalog, size-aware cart, and a Strapi CMS backend. Built with Next.js, Redux, and Tailwind.",
+      "A storefront with search, filters, a wishlist, a size-aware bag that survives reloads, and a demo checkout that never charges. The catalog ships with the app, so the site never depends on a backend being up.",
     tags: [
       {
         name: "Next.js",
         color: "blue-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Redux Toolkit",
         color: "green-text-gradient",
       },
       {
-        name: "Strapi",
+        name: "Tailwind",
         color: "pink-text-gradient",
       },
     ],
@@ -277,33 +300,10 @@ const projects = [
     project_link: "https://shoe-store-tan.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Shoe-store",
   },
-
   {
-    name: "Speed Type",
+    name: "Threadly",
     description:
-      "A typing speed test with a timer, live WPM, and accuracy tracking. Built with React and Material UI.",
-    tags: [
-      {
-        name: "React",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Material UI",
-        color: "green-text-gradient",
-      },
-      {
-        name: "styled-components",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: Zerociti,
-    project_link: "https://speed-type-liart.vercel.app/",
-    source_code_link: "https://github.com/kalashjain1010/Speed-type",
-  },
-  {
-    name: "Reddit Clone",
-    description:
-      "A Reddit clone with posts, votes, comments, and communities. Built with Next.js, Chakra UI, and Firebase.",
+      "A community discussion app: create and join communities, post text and images, vote, comment, and search. Dark mode, plus a free on-device AI summary of any thread. Firestore and Storage security rules are covered by emulator tests.",
     tags: [
       {
         name: "Next.js",
@@ -318,33 +318,38 @@ const projects = [
         color: "pink-text-gradient",
       },
     ],
-    image: chatgpt,
+    image: threadly,
+    imageFit: "object-top",
     project_link: "https://github.com/kalashjain1010/Redit",
     source_code_link: "https://github.com/kalashjain1010/Redit",
   },
-
   {
     name: "Word Counter",
     description:
-      "A React utility that counts words and characters, with case conversion.",
+      "A private writing tool: live counts, reading and speaking time, platform limits, readability and keyword checks, undoable text tools, autosave, and an on-device AI summary. Nothing leaves the browser.",
     tags: [
       {
         name: "React",
         color: "blue-text-gradient",
       },
       {
-        name: "Bootstrap",
+        name: "Vite",
         color: "green-text-gradient",
+      },
+      {
+        name: "Chrome built-in AI",
+        color: "pink-text-gradient",
       },
     ],
     image: wordcount,
+    imageFit: "object-top",
     project_link: "https://regal-profiterole-d32bda.netlify.app/",
     source_code_link: "https://github.com/kalashjain1010/WordCounterUsingReact",
   },
   {
     name: "Kanban Board",
     description:
-      "A drag-and-drop Kanban board for adding, moving, and deleting columns and tasks. Built with React, TypeScript, and dnd-kit.",
+      "A drag-and-drop board with task details (priority, due date, notes), search and priority filters, undo, dark mode, and JSON import and export. Everything is saved in the browser.",
     tags: [
       {
         name: "React",
@@ -360,13 +365,14 @@ const projects = [
       },
     ],
     image: kanban,
+    imageFit: "object-top",
     project_link: "https://kanban-board-neon-ten.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/Kanban-board",
   },
   {
-    name: "Who Am I?",
+    name: "Nation Wants to Guess",
     description:
-      "A live comedy quiz game with 50 rounds of cryptic clues about famous people, built for game nights with friends. Clues reveal one by one, with Wikipedia photos, confetti, and an explanation for every hint.",
+      "Two party games for one big screen, a host, and a loud room. Who Am I? reveals cryptic clues about famous people one at a time; Pick Me Behaviour mixes trivia with traps. Scoreboard, round timer, and full-screen mode.",
     tags: [
       {
         name: "React",
@@ -377,11 +383,12 @@ const projects = [
         color: "green-text-gradient",
       },
       {
-        name: "Canvas API",
+        name: "Party game",
         color: "pink-text-gradient",
       },
     ],
     image: whoami,
+    imageFit: "object-top",
     project_link: "https://who-am-i-one-eta.vercel.app/",
     source_code_link: "https://github.com/kalashjain1010/who_am_i",
   },
