@@ -12,6 +12,11 @@ import {
   expenseTracker,
   expenseTrackerMobile,
   tech4addiction,
+  bari,
+  khoj,
+  adda,
+  khata,
+  outbox,
 } from "../assets";
 
 export const EMAIL = "kalashjain54@gmail.com";
@@ -134,6 +139,34 @@ export const principles = [
 /** Featured projects get a full case-study row. */
 export const featured = [
   {
+    name: "Bari",
+    kicker: "Booking · Postgres",
+    summary:
+      "A public booking page for a studio. Guests pick a time or ask in a sentence. A hold lasts three minutes. Postgres rejects a second booking on the same blocked range.",
+    points: [
+      "Use demo login opens Meera Studio. No signup.",
+      "The model, when a key is set, only returns filters. The slot engine returns the times.",
+      "Hosts run the day, hours, services, waitlist, and activity from one desk.",
+    ],
+    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    image: bari,
+    code: "https://github.com/kalashjain1010/bari",
+  },
+  {
+    name: "Khoj",
+    kicker: "Search · Private notes",
+    summary:
+      "Search only the notes you wrote. A match comes back as a passage. The model may summarize those passages. It cannot cite a note you do not have.",
+    points: [
+      "Use demo login opens Nia's library. No signup.",
+      "Postgres full-text search stays scoped to the signed-in user.",
+      "A text file can be opened into a new note.",
+    ],
+    stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    image: khoj,
+    code: "https://github.com/kalashjain1010/khoj",
+  },
+  {
     name: "Expense Tracker",
     kicker: "Personal finance · Web + Android",
     summary:
@@ -179,6 +212,33 @@ export const featured = [
 ];
 
 export const projects = [
+  {
+    name: "Adda",
+    kind: "Games",
+    description:
+      "The TV is the game. Phones join with a 4-letter code and play Punchline. No accounts.",
+    stack: ["React", "TypeScript", "WebSocket", "SQLite"],
+    image: adda,
+    code: "https://github.com/kalashjain1010/adda",
+  },
+  {
+    name: "Khata",
+    kind: "Apps",
+    description:
+      "A personal double-entry ledger. Amounts are integer paise. The journal is immutable, and a reversing entry is how a mistake is undone.",
+    stack: ["React", "TypeScript", "Node.js", "SQLite"],
+    image: khata,
+    code: "https://github.com/kalashjain1010/khata",
+  },
+  {
+    name: "Outbox",
+    kind: "Tools",
+    description:
+      "A local webhook queue with HMAC signatures, retries, a dead-letter state, and replay.",
+    stack: ["React", "TypeScript", "Node.js", "SQLite"],
+    image: outbox,
+    code: "https://github.com/kalashjain1010/outbox",
+  },
   {
     name: "Speed Type",
     kind: "Tools",

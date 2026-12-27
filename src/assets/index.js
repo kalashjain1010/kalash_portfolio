@@ -11,6 +11,11 @@ import whoami from "./whoami.webp";
 import sargam from "./sargam.webp";
 import expenseTracker from "./expense-tracker.png";
 import expenseTrackerMobile from "./expense-tracker-mobile.png";
+import bari from "./bari.png";
+import khoj from "./khoj.png";
+import adda from "./adda.png";
+import khata from "./khata.png";
+import outbox from "./outbox.png";
 
 export {
   kanban,
@@ -26,4 +31,9 @@ export {
   sargam,
   expenseTracker,
   expenseTrackerMobile,
+  bari,
+  khoj,
+  adda,
+  khata,
+  outbox,
 };
