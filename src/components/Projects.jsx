@@ -75,7 +75,6 @@ export default function Projects() {
 function FeaturedProject({ project: p, index, flip }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   const frameY = useTransform(scrollYProgress, [0, 1], [60, -60]);
 
   return (
@@ -95,12 +94,11 @@ function FeaturedProject({ project: p, index, flip }) {
                 </span>
               </div>
               <div className="aspect-[16/10] overflow-hidden">
-                <m.img
+                <img
                   src={p.image}
                   alt={`Screenshot of ${p.name}`}
                   loading="lazy"
-                  style={{ y: imgY }}
-                  className="h-full w-full scale-[1.18] object-cover object-top"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>
