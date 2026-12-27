@@ -150,6 +150,7 @@ export const featured = [
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     image: bari,
+    live: "https://kalash-bari.vercel.app",
     code: "https://github.com/kalashjain1010/bari",
   },
   {
@@ -164,6 +165,7 @@ export const featured = [
     ],
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
     image: khoj,
+    live: "https://kalash-khoj.vercel.app",
     code: "https://github.com/kalashjain1010/khoj",
   },
   {
@@ -219,6 +221,7 @@ export const projects = [
       "The TV is the game. Phones join with a 4-letter code and play Punchline. No accounts.",
     stack: ["React", "TypeScript", "WebSocket", "SQLite"],
     image: adda,
+    live: "https://kalash-adda.vercel.app",
     code: "https://github.com/kalashjain1010/adda",
   },
   {
@@ -228,6 +231,7 @@ export const projects = [
       "A personal double-entry ledger. Amounts are integer paise. The journal is immutable, and a reversing entry is how a mistake is undone.",
     stack: ["React", "TypeScript", "Node.js", "SQLite"],
     image: khata,
+    live: "https://kalash-khata.vercel.app",
     code: "https://github.com/kalashjain1010/khata",
   },
   {
@@ -237,6 +241,7 @@ export const projects = [
       "A local webhook queue with HMAC signatures, retries, a dead-letter state, and replay.",
     stack: ["React", "TypeScript", "Node.js", "SQLite"],
     image: outbox,
+    live: "https://kalash-outbox.vercel.app",
     code: "https://github.com/kalashjain1010/outbox",
   },
   {
@@ -256,6 +261,7 @@ export const projects = [
       "Community discussions with voting, search and dark mode, plus a free on-device AI summary of any thread.",
     stack: ["Next.js", "Chakra UI", "Firebase"],
     image: threadly,
+    live: "https://kalash-threadly.vercel.app",
     code: "https://github.com/kalashjain1010/Redit",
   },
   {
@@ -305,6 +311,7 @@ export const projects = [
       "An Android app that reads bank and UPI SMS, suggests a category and writes confirmed spends to your sheet.",
     stack: ["React Native", "Expo"],
     image: expenseTrackerMobile,
+    live: "https://trackexpense.vercel.app/sms",
     code: "https://github.com/kalashjain1010/expense-tracker-mobile",
   },
 ];

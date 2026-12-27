@@ -15,7 +15,7 @@ export default function Projects() {
       <SectionHead index="01" label="Projects" title="Things I've built" accent="for fun.">
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-secondary">
           Small, useful apps I designed, built and deployed myself. All of them are on GitHub, and
-          most are live, so you can try them right now.
+          each one is live, so you can try them right now.
         </p>
       </SectionHead>
 
