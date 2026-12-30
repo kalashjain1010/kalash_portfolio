@@ -1,15 +1,10 @@
-import { useRef, useState } from "react";
-import { AnimatePresence, m, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { m, useScroll, useTransform } from "framer-motion";
 import { featured, projects } from "../constants";
 import { hostOf } from "../lib";
 import { Magnetic, Reveal, SectionHead, Tilt, ease } from "./Motion";
 
-const FILTERS = ["All", "Apps", "Tools", "Games"];
-
 export default function Projects() {
-  const [filter, setFilter] = useState("All");
-  const shown = filter === "All" ? projects : projects.filter((p) => p.kind === filter);
-
   return (
     <section id="projects" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <SectionHead index="01" label="Projects" title="Things I've built" accent="for fun.">
@@ -25,48 +20,22 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="mt-32 flex flex-col gap-5 border-t rule pt-8 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-32 border-t rule pt-8">
         <h3 className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">More projects</h3>
-        <div role="group" aria-label="Filter projects" className="relative flex flex-wrap gap-1 rounded-full border border-line/15 p-1">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                filter === f ? "text-bg" : "text-text-secondary hover:text-text-primary"
-              }`}
-            >
-              {filter === f ? (
-                <m.span
-                  className="absolute inset-0 rounded-full bg-text-primary"
-                  initial={{ scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                />
-              ) : null}
-              <span className="relative">{f}</span>
-            </button>
-          ))}
-        </div>
       </div>
 
       <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((p, i) => (
-            <m.li
-              key={p.name}
-              initial={{ opacity: 0, y: 40, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease }}
-            >
-              <ProjectCard project={p} />
-            </m.li>
-          ))}
-        </AnimatePresence>
+        {projects.map((p, i) => (
+          <m.li
+            key={p.name}
+            initial={{ opacity: 0, y: 40, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease }}
+          >
+            <ProjectCard project={p} />
+          </m.li>
+        ))}
       </ul>
     </section>
   );
@@ -163,10 +132,7 @@ function ProjectCard({ project: p }) {
           />
         </div>
         <div className="flex flex-1 flex-col p-6">
-          <div className="flex items-baseline justify-between gap-3">
-            <h4 className="font-display text-xl font-semibold tracking-tight">{p.name}</h4>
-            <span className="label">{p.kind}</span>
-          </div>
+          <h4 className="font-display text-xl font-semibold tracking-tight">{p.name}</h4>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{p.description}</p>
           <p className="mt-4 font-mono text-[11px] text-text-muted">{p.stack.join(" · ")}</p>
           <div className="mt-5 flex gap-4 text-sm font-semibold">

@@ -6,7 +6,6 @@ const traits = [
   "Owns the problem",
   "Writes it down",
   "Open to new roles",
-  "Based in Bengaluru",
 ];
 
 function Row({ items, reverse, className }) {

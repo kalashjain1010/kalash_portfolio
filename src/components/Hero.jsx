@@ -119,10 +119,10 @@ export default function Hero({ onOpenPalette }) {
             </m.p>
 
             <m.p {...rise(0.7)} className="mt-6 max-w-xl text-lg leading-relaxed text-text-secondary">
-              I take products from idea to production: database, API, interface and deploy. By day I
-              build fintech software at <strong className="font-semibold text-text-primary">Pazy</strong>.
-              In my free time I ship apps like a money tracker that writes to your own Google Sheet
-              and a guitar course for Indian learners.
+              I'm Kalash, a full-stack developer at{" "}
+              <strong className="font-semibold text-text-primary">Pazy</strong>. I like talking to
+              the people who use what I build, and I spend my free time making small apps and
+              putting them online.
             </m.p>
 
             <m.div {...rise(0.85)} className="mt-10 flex flex-wrap items-center gap-3">
