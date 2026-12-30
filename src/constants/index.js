@@ -17,6 +17,7 @@ import {
   adda,
   khata,
   outbox,
+  houseDesigner,
 } from "../assets";
 
 export const EMAIL = "kalashjain54@gmail.com";
@@ -214,6 +215,16 @@ export const featured = [
 ];
 
 export const projects = [
+  {
+    name: "House Designer",
+    kind: "Apps",
+    description:
+      "Pick a plot, draw the walls, furnish the rooms, then walk the 3D house. Guidance only, not a permit drawing.",
+    stack: ["React", "TypeScript", "Three.js", "Vite"],
+    image: houseDesigner,
+    live: "https://house-designer-rosy.vercel.app",
+    code: "https://github.com/kalashjain1010/house-designer",
+  },
   {
     name: "Adda",
     kind: "Games",

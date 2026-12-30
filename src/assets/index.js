@@ -16,6 +16,7 @@ import khoj from "./khoj.png";
 import adda from "./adda.png";
 import khata from "./khata.png";
 import outbox from "./outbox.png";
+import houseDesigner from "./house-designer.png";
 
 export {
   kanban,
@@ -36,4 +37,5 @@ export {
   adda,
   khata,
   outbox,
+  houseDesigner,
 };
